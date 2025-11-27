@@ -12,7 +12,9 @@ use tracing_subscriber;
 use utoipa::OpenApi;
 use utoipa_swagger_ui::SwaggerUi;
 
-use crate::app::{create_routes, models::HealthCheckResponse};
+use crate::api::HealthCheckResponse;
+use crate::app::create_routes;
+use crate::infrastructure::database::MessageDBModel;
 use crate::infrastructure::{RedisConnection, init_db};
 use crate::prelude::*;
 
@@ -47,10 +49,11 @@ async fn main() {
 
 #[derive(OpenApi)]
 #[openapi(
-    paths(crate::api::health::health_check, crate::api::health::check_error),
-    components(schemas(app::response::ApiResponse<HealthCheckResponse>)),
+    paths(crate::api::health::health_check, crate::api::health::check_error, crate::api::message::list_messages, crate::api::message::create_message),
+    components(schemas(app::response::ApiResponse<HealthCheckResponse>, app::response::ApiResponse<MessageDBModel>)),
     tags(
-        (name = "Health", description = "Health Check API")
+        (name = "Health", description = "Health Check API"),
+        (name = "Message", description = "Message API"),
     )
 )]
 struct ApiDoc;

@@ -1,5 +1,16 @@
-use crate::app::{ApiResponse, ApiResult, error::ErrorCode, models::HealthCheckResponse};
+use crate::app::{ApiResponse, ApiResult, error::ErrorCode};
 
+use serde::Serialize;
+use utoipa::ToSchema;
+
+// ===== 响应结构体 =====
+#[derive(Debug, Serialize, ToSchema)]
+pub struct HealthCheckResponse {
+    pub status: String,
+    pub message: String,
+}
+
+// ===== API 接口 =====
 #[utoipa::path(
     get,
     path = "/health",
@@ -18,7 +29,6 @@ pub async fn health_check() -> ApiResult<HealthCheckResponse> {
     )
 }
 
-// test error
 #[utoipa::path(
     get,
     path = "/health/error",
@@ -30,9 +40,9 @@ pub async fn health_check() -> ApiResult<HealthCheckResponse> {
 pub async fn check_error() -> ApiResult<HealthCheckResponse> {
     ApiResult::error(
         ErrorCode::InvalidParam,
-        HealthCheckResponse {
+        Some(HealthCheckResponse {
             status: "unhealthy".to_string(),
             message: "Server is not running".to_string(),
-        },
+        }),
     )
 }

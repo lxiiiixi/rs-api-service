@@ -25,11 +25,11 @@ impl<T: Serialize> ApiResponse<T> {
         }
     }
 
-    pub fn error(code: ErrorCode, data: T) -> Self {
+    pub fn error(code: ErrorCode, data: Option<T>) -> Self {
         Self {
             code: code as i32,
             message: code.message().into(),
-            data: Some(data),
+            data,
         }
     }
 }
@@ -52,7 +52,7 @@ impl<T: Serialize> ApiResult<T> {
         ApiResult(ApiResponse::success(message, data))
     }
 
-    pub fn error(code: ErrorCode, data: T) -> ApiResult<T> {
+    pub fn error(code: ErrorCode, data: Option<T>) -> ApiResult<T> {
         ApiResult(ApiResponse::error(code, data))
     }
 }
